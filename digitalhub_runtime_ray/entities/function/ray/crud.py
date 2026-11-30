@@ -53,7 +53,7 @@ def new_function_ray(
     )
     ```
     """
-    return new_function(
+    function = new_function(
         project=project,
         name=name,
         kind=EntityKinds.FUNCTION_RAY.value,
@@ -75,3 +75,4 @@ def new_function_ray(
         requirements=requirements,
         ray_version=ray_version,
     )
+    return typing.cast("FunctionPython", function)

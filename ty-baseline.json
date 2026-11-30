@@ -1,14 +1,6 @@
 {
   "version": 0,
   "files": {
-    "digitalhub_runtime_ray/entities/function/ray/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 22
-      }
-    ],
     "digitalhub_runtime_ray/entities/function/ray/models.py": [
       {
         "rule": "incompatible-attribute-override",
