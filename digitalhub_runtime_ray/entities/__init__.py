@@ -17,7 +17,7 @@ from digitalhub.plugins import (
 )
 from digitalhub_runtime_python.entities.function.python.entity import FunctionPython
 from digitalhub_runtime_python.entities.run._base.entity import RunBaseBuildRun
-from digitalhub_runtime_python.entities.run._base.status import RunStatusBaseRun
+from digitalhub_runtime_python.entities.run._base.status import RunStatusBaseBuildRun, RunStatusBaseRun
 from digitalhub_runtime_python.entities.run.python_job.entity import RunPythonRunJob
 
 from digitalhub_runtime_ray.entities._commons.enums import Actions, EntityKinds
@@ -52,7 +52,7 @@ ray = ExecFamily(
         ExecutableActions.BUILD: Action(
             task=BuilderDef(EntityKinds.TASK_RAY_BUILD, Task, TaskSpecRayBuild, Status, base=TaskBuilder),
             run=BuilderDef(
-                EntityKinds.RUN_RAY_BUILD, RunBaseBuildRun, RunSpecRayRunBuild, RunStatusBaseRun, base=RunBuilder
+                EntityKinds.RUN_RAY_BUILD, RunBaseBuildRun, RunSpecRayRunBuild, RunStatusBaseBuildRun, base=RunBuilder
             ),
         ),
     },

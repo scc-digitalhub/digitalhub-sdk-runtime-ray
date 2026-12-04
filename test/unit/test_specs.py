@@ -104,3 +104,10 @@ def test_ray_run_specs_keep_run_fields_separate_from_task_build_fields():
 
     with pytest.raises(TypeError, match="replicas"):
         build_spec(RunSpecRayRunBuild, function="function", task="ray+build://task", replicas=2)
+
+
+@pytest.mark.parametrize("kind", [EntityKinds.RUN_RAY_BUILD])
+def test_build_run_status_declares_what_core_writes_after_the_build(kind) -> None:
+    status_cls = registry.get_entity_builder(kind.value).ENTITY_STATUS_CLASS
+
+    assert {"outputs", "build"} <= set(status_cls.model_fields)
