@@ -73,7 +73,6 @@ def test_ray_run_specs_keep_run_fields_separate_from_task_build_fields():
         RunSpecRayRunJob,
         function="function",
         task="ray+job://task",
-        local_execution=True,
         inputs={"sample": "value"},
         parameters={"threshold": 0.5},
         replicas=2,
@@ -81,7 +80,6 @@ def test_ray_run_specs_keep_run_fields_separate_from_task_build_fields():
         max_replicas=4,
     )
 
-    assert run.local_execution is True
     assert run.inputs == {"sample": "value"}
     assert run.parameters == {"threshold": 0.5}
     assert run.replicas == 2
@@ -111,3 +109,25 @@ def test_build_run_status_declares_what_core_writes_after_the_build(kind) -> Non
     status_cls = registry.get_entity_builder(kind.value).ENTITY_STATUS_CLASS
 
     assert {"outputs", "build"} <= set(status_cls.model_fields)
+
+
+def test_a_ray_job_cannot_run_locally():
+    with pytest.raises(TypeError, match="local_execution"):
+        build_spec(RunSpecRayRunJob, function="function", task="ray+job://task", local_execution=True)
+
+
+def test_a_stored_ray_job_with_the_local_execution_flag_is_read_and_runs_in_core():
+    run = registry.get_entity_builder(EntityKinds.RUN_RAY_JOB.value).from_dict(
+        {
+            "kind": EntityKinds.RUN_RAY_JOB.value,
+            "project": "project",
+            "id": "run-id",
+            "metadata": {},
+            "spec": {"function": "function", "task": "ray+job://task", "local_execution": False, "replicas": 2},
+            "status": {"state": "COMPLETED"},
+        }
+    )
+
+    assert run.local_execution() is False
+    assert run.spec.replicas == 2
+    assert run.spec.to_dict()["local_execution"] is False
