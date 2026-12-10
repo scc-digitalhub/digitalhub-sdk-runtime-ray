@@ -9,11 +9,10 @@ from digitalhub_runtime_python.entities.function._base.spec import FunctionBaseS
 from digitalhub_runtime_ray.entities.function.ray.models import RaySourceCode
 
 
-class FunctionSpecRay(FunctionBaseSpec):
+class FunctionSpecRay(FunctionBaseSpec[RaySourceCode]):
     """
     FunctionSpecRay specifications.
     """
 
-    source: RaySourceCode
     init_function: str | None = None
     ray_version: str | None = None

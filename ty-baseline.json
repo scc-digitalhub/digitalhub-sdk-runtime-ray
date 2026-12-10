@@ -1,21 +1,4 @@
 {
   "version": 0,
-  "files": {
-    "digitalhub_runtime_ray/entities/function/ray/models.py": [
-      {
-        "rule": "incompatible-attribute-override",
-        "startColumn": 4,
-        "endColumn": 8,
-        "lineCount": 1
-      }
-    ],
-    "digitalhub_runtime_ray/entities/function/ray/spec.py": [
-      {
-        "rule": "incompatible-attribute-override",
-        "startColumn": 4,
-        "endColumn": 10,
-        "lineCount": 1
-      }
-    ]
-  }
+  "files": {}
 }
