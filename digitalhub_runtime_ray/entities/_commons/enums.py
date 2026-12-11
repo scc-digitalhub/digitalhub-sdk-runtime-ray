@@ -17,11 +17,3 @@ class EntityKinds(Enum):
     TASK_RAY_JOB = "ray+job"
     RUN_RAY_BUILD = "ray+build:run"
     RUN_RAY_JOB = "ray+job:run"
-
-
-class Actions(Enum):
-    """
-    Task actions.
-    """
-
-    JOB = "job"

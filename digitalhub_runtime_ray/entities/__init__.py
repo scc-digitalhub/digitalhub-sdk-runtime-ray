@@ -15,7 +15,7 @@ from digitalhub_runtime_python.entities.function.python.entity import FunctionPy
 from digitalhub_runtime_python.entities.run._base.entity import RunBaseBuildRun, RunBaseRun
 from digitalhub_runtime_python.entities.run._base.status import RunStatusBaseBuildRun, RunStatusBaseRun
 
-from digitalhub_runtime_ray.entities._commons.enums import Actions, EntityKinds
+from digitalhub_runtime_ray.entities._commons.enums import EntityKinds
 from digitalhub_runtime_ray.entities.function.ray.spec import FunctionSpecRay
 from digitalhub_runtime_ray.entities.run.ray_build.spec import RunSpecRayRunBuild
 from digitalhub_runtime_ray.entities.run.ray_job.spec import RunSpecRayRunJob
@@ -27,7 +27,7 @@ ray = ExecFamily(
         EntityKinds.FUNCTION_RAY, FunctionSpecRay, entity=FunctionPython, mixins=(SourceBuilderMixin,)
     ),
     actions={
-        Actions.JOB: Action(
+        ExecutableActions.JOB: Action(
             task=TaskDef(EntityKinds.TASK_RAY_JOB, TaskSpecRayJob),
             run=RunDef(EntityKinds.RUN_RAY_JOB, RunSpecRayRunJob, entity=RunBaseRun, status=RunStatusBaseRun),
         ),
