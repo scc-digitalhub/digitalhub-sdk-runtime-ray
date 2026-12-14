@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from digitalhub_runtime_python.entities.function._base.spec import FunctionBaseSpec
+from digitalhub_runtime_python.plugins import FunctionBaseSpec
 
 from digitalhub_runtime_ray.entities.function.ray.models import RaySourceCode
 

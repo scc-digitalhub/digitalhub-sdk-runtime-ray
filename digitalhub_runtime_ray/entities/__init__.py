@@ -11,9 +11,13 @@ from digitalhub.plugins import (
     SourceBuilderMixin,
     TaskDef,
 )
-from digitalhub_runtime_python.entities.function.python.entity import FunctionPython
-from digitalhub_runtime_python.entities.run._base.entity import RunBaseBuildRun, RunBaseRun
-from digitalhub_runtime_python.entities.run._base.status import RunStatusBaseBuildRun, RunStatusBaseRun
+from digitalhub_runtime_python.plugins import (
+    FunctionPython,
+    RunBaseBuildRun,
+    RunBaseRun,
+    RunStatusBaseBuildRun,
+    RunStatusBaseRun,
+)
 
 from digitalhub_runtime_ray.entities._commons.enums import EntityKinds
 from digitalhub_runtime_ray.entities.function.ray.spec import FunctionSpecRay

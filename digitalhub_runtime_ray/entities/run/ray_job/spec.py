@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from digitalhub_runtime_python.entities.run._base.spec import RunSpecPython
+from digitalhub_runtime_python.plugins import RunSpecPython
 
 from digitalhub_runtime_ray.entities._mixin.execution.spec import RayJobSpecMixin
 
